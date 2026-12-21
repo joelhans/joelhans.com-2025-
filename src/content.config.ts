@@ -13,6 +13,8 @@ const blog = defineCollection({
 		updatedDate: z.coerce.date().optional(),
     archive: z.boolean().optional(),
     mode: z.enum(['fiction', 'tech']).optional(),
+    // Drafts show in `astro dev` but are left out of production builds.
+    draft: z.boolean().optional(),
 	}),
 });
 

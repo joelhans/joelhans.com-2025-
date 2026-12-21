@@ -4,7 +4,7 @@ import PathMark from '../components/PathMark.astro';
 import { getCollection } from 'astro:content';
 import ReadingLink from '../components/ReadingLink.astro';
 
-const posts = (await getCollection('blog'))
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || data.draft !== true))
   .filter(e => e.data.archive !== true)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
