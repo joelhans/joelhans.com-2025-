@@ -5,19 +5,21 @@ interface Props {
   href: string;
   title: string;
   date?: Date;
-  mode?: 'fiction' | 'tech';
+  publication?: string;
+  note?: string;
 }
 
-const { href, title, date, mode } = Astro.props;
+const { href, title, date, publication, note } = Astro.props;
 ---
 
-<div class="not-prose min-w-0" data-show={mode}>
-  <a class="group/reading grid grid-cols-1 gap-[0.65rem] text-[#334155] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#047857]" href={href}>
-    <span class="font-body text-[1rem] leading-normal group-hover/reading:underline group-hover/reading:underline-offset-4">{title}</span>
-    {date && (
-      <span class="font-sans text-[0.75rem] leading-normal text-[#52675d]">
-        <FormattedDate date={date} />
+<li class="border-t border-ink/20 py-4 leading-normal">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <a class="text-pine underline decoration-pine/50 hover:decoration-current" href={href}>{title}</a>
+    {(date || publication) && (
+      <span class="text-muted text-base">
+        {date ? <FormattedDate date={date} /> : publication}
       </span>
     )}
-  </a>
-</div>
+  </div>
+  {note && <p class="mt-1 text-lg text-muted">{note}</p>}
+</li>

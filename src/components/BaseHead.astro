@@ -11,30 +11,14 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
-  mode?: 'fiction' | 'tech';
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description } = Astro.props;
-const pageMode = Astro.props.mode ?? (['/collection/', '/stories/'].includes(Astro.url.pathname) ? 'fiction' : null);
 ---
 
 <ClientRouter fallback="swap" />
-<meta name="site-page-mode" content={['/', '/contact/'].includes(Astro.url.pathname) ? 'both' : pageMode ?? 'auto'} />
-
-<script is:inline define:vars={{ pageMode }}>
-  (() => {
-    const sharedPage = ['/', '/contact/'].includes(location.pathname);
-    const requested = new URLSearchParams(location.search).get('mode');
-    let saved;
-    try { saved = localStorage.getItem('mode'); } catch {}
-    const valid = value => value === 'fiction' || value === 'tech';
-    // Home and contact are shared, regardless of a previous choice or query.
-    document.documentElement.dataset.mode = sharedPage ? 'both'
-      : pageMode || (valid(requested) ? requested : valid(saved) ? saved : 'fiction');
-  })();
-</script>
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
@@ -48,10 +32,6 @@ const pageMode = Astro.props.mode ?? (['/collection/', '/stories/'].includes(Ast
 	href={new URL('rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
-
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
