@@ -13,11 +13,11 @@ const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || 
 <Main
   title="Thoughts"
   description="Writing, news, and notes from Joel Hans."
-  pubDate={new Date('May 31 2025')}
 >
-  <div class="not-prose grid grid-cols-1 gap-8">
+  <h1>Thoughts</h1>
+  <ul class="not-prose">
     {posts.map((post) => (
-      <ReadingLink href={`/blog/${post.id}/`} title={post.data.title} date={post.data.pubDate} mode={post.data.mode ?? 'fiction'} />
+      <ReadingLink href={`/blog/${post.id}/`} title={post.data.title} date={post.data.pubDate} />
     ))}
-  </div>
+  </ul>
 </Main>

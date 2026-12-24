@@ -7,18 +7,12 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Blog filters. Both homepage bios are always visible. */
-[data-show="tech"] { display: none; }
-html[data-mode="tech"] [data-show="tech"] { display: block; }
-html[data-mode="tech"] [data-show="fiction"] { display: none; }
-
-/* Nav mode groups — display:contents makes the wrapper div transparent to flex layout */
-[data-mode-show="fiction"] { display: contents; }
-[data-mode-show="tech"] { display: none; }
-html[data-mode="tech"] [data-mode-show="tech"] { display: contents; }
-html[data-mode="tech"] [data-mode-show="fiction"] { display: none; }
-
 @theme {
+  --color-paper: #f8f6ed;
+  --color-ink: #27392f;
+  --color-pine: #14644e;
+  --color-muted: #56665b;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --font-sans: 'Archivo Variable', 'Inter', 'sans-serif';
   --font-body: 'Figtree Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', monospace;
@@ -32,15 +26,38 @@ html[data-mode="tech"] [data-mode-show="fiction"] { display: none; }
   --text-4xl: 2.0625rem;
 }
 
-/* Scale prose without changing the page spacing or column widths. */
 article.prose {
-  font-size: var(--text-base);
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-pine);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: #a6bbae;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
 }
 
-@media (min-width: 64rem) {
-  article.prose {
-    font-size: var(--text-xl);
-  }
+article.prose :is(h1,h2,h3) {
+  font-family: var(--font-serif);
+  font-weight: normal;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+article.prose h1 {
+  font-size: clamp(2.25rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  margin-bottom: .45em;
+}
+
+a {
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 4px;
 }
 
 @utility prose {
