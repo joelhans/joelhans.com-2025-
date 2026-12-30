@@ -1,7 +1,7 @@
 ---
 import Main from '../../layouts/Main.astro';
 import { getCollection } from 'astro:content';
-import ReadingLink from '../../components/ReadingLink.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
 
 const posts = (await getCollection('blog', ({ data }) =>
   !data.archive && (import.meta.env.DEV || !data.draft)
@@ -13,13 +13,20 @@ const years = Map.groupBy(posts, post => post.data.pubDate.getUTCFullYear());
   title="Thoughts"
   description="Writing, news, and notes from Joel Hans."
 >
-  <h1>Thoughts</h1>
+  <h1 class="sr-only">Thoughts</h1>
   {Array.from(years, ([year, entries]) => (
-    <section class="not-prose mt-10 grid gap-3 sm:grid-cols-[6rem_1fr]">
-      <h2 class="font-serif text-3xl text-muted sm:pt-3">{year}</h2>
-      <ul>
+    <section class="not-prose mb-16 grid gap-6 last:mb-0 sm:grid-cols-[6rem_1fr]">
+      <h2 class="font-sans text-lg font-medium tabular-nums text-muted">{year}</h2>
+      <ul class="grid gap-8">
         {entries.map(post => (
-          <ReadingLink href={`/blog/${post.id}/`} title={post.data.title} date={post.data.pubDate} />
+          <li>
+            <a class="group grid gap-[0.65rem] text-base leading-normal" href={`/blog/${post.id}/`}>
+              <span class="text-lg group-hover:underline underline-offset-4">{post.data.title}</span>
+              <span class="font-sans text-[0.75rem] text-muted">
+                <FormattedDate date={post.data.pubDate} hideYear />
+              </span>
+            </a>
+          </li>
         ))}
       </ul>
     </section>

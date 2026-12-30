@@ -1,7 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
-import Main from '../../layouts/Main.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
+import BlogPost from '../../layouts/BlogPost.astro';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -14,18 +13,9 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { title, description, pubDate, updatedDate } = post.data;
 const { Content } = await render(post);
 ---
 
-<Main title={title} description={description}>
-  <div class="max-w-[66ch] mx-auto">
-    <h1>{title}</h1>
-    <div class="text-lg text-muted mb-10">
-      <FormattedDate date={pubDate} />
-      {updatedDate && <div>Last updated on <FormattedDate date={updatedDate} /></div>}
-    </div>
-    <Content />
-    <a class="inline-block mt-10 text-lg" href="/blog/">Back to thoughts</a>
-  </div>
-</Main>
+<BlogPost {...post.data}>
+	<Content />
+</BlogPost>

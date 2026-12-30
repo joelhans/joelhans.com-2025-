@@ -1,22 +1,69 @@
 ---
-readingHeading: A few things to read
-reading:
-  - post: i-am-just-a-writer
-    note: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  - title: Lessons from my self-improving coding agent
-    href: https://ngrok.com/blog/bmo-self-improving-coding-agent
-    publication: ngrok
-    note: Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  - title: The Cirrus Circus
+heading: I am a writer.
+notes:
+  - title: "ngrok"
+    href: https://ngrok.com/
+    quote: "Today, I lead content at ngrok, a company deeply dedicated to making the dark plumbing of the internet more accessible, with a team of talented creators."
+  - title: "The Cirrus Circus"
     href: https://theoffingmag.com/fiction/the-cirrus-circus/
-    publication: The Offing
-    note: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-  - post: not-knowing-is-everything
-    note: Duis aute irure dolor in reprehenderit in voluptate velit esse.
+    source: "The Offing · 2024"
+    quote: "They apologize to one another for the lack of weather, but she always says it a little louder."
+  - title: "The Papermoon"
+    href: https://www.havehashad.com/hadposts/the-papermoon
+    source: "HAD · 2024"
+    quote: "The summer. The sister. The wish. The woods. The wait. The brother. The seizure. The grave. The dead. The deed. The crone. The dread."
+  - title: "Lessons from my self-improving coding agent"
+    href: https://ngrok.com/blog/bmo-self-improving-coding-agent
+    source: "ngrok · 2026"
+    quote: "This is the most fascinating and wildly fun thing I’ve done with a computer. Better than the first dial-up on the 28.8. Better than the Debian CD and hosing the family computer’s main partition."
+  - title: "Once, You Were Asked to Count the Hummingbirds"
+    href: https://newflashfiction.com/once-you-were-asked/
+    source: "New Flash Fiction Review · 2023"
+    quote: "Exit for the empty desert. Peer into the eyes of agave. Eye pink detonations of the fairy-duster bushes."
+  - title: "Our Lacks, in the Shapes of Fairy Tales"
+    href: /blog/lacks-shapes-fairy-tales/
+    source: "2015"
+    quote: "Let us all, in the space of this page, think of ourselves as fairy-tale characters. Some of us surely do already, but let’s be patient for the rest, who need a moment to fall into fantasy."
+  - title: "What the heck is the Public Suffix List?"
+    href: https://ngrok.com/blog/public-suffix-list
+    source: "ngrok · 2026"
+    quote: "Mozilla started it back in 2007 to fix a problem with cookies. Browsers had no way to know that co.uk belonged to thousands of unrelated companies, not one."
+  - title: "When Stars Are Just Stars"
+    href: https://www.peatsmokejournal.com/summer-2023-flash/joel-hans
+    source: "Peatsmoke · 2023"
+    quote: "Once, at the top of a hill in the woods, Dad said, “Your eyes look even darker with all the snow around you.”"
+  - title: "Mouth, Wormhole, Window"
+    href: https://www.fusionfragment.com/issue-25/
+    source: "Fusion Fragment · Issue 25 · 2025"
+  - title: "Once, Three Brothers Guided Two Moons Across the Sky"
+    href: https://fracturedlit.com/once-three-brothers-guided-two-moons-across-the-sky/
+    source: "Fractured Lit · 2023"
+    quote: "But now there are only two brothers and one moon. At the end of my seven-day shift, I hang the blue lantern on my remaining brother’s door."
+  - title: "The Flamingo"
+    href: https://www.havehashad.com/hadposts/the-flamingo
+    source: "HAD · 2023"
+    quote: "Then, one day, you wake up and find the shuddering door in your backyard."
+  - title: "A Man, His Oblations"
+    href: https://web.archive.org/web/20220305205935/https://notokensjournal.com/fiction/a-man-his-oblations/
+    source: "No Tokens · 2014 · Wayback Machine"
+    quote: "The inanimate can be improved with a heartbeat."
+  - title: "Propp’s Thirty-One Functions for a Girl Living Inside an Apple"
+    href: https://www.fairytalereview.com/?issue=the-arsenic-issue
+    source: "Fairy Tale Review · The Arsenic Issue"
+  - title: "The Bedtime Emptying of Our World"
+    href: /collection/
+    source: "Moon City Press · 2026"
+    quote: "These twenty-two speculative fairy tales ask: How do we navigate parenthood’s impossible permutations? When will our helpers rescue us?"
+  - title: "I like 2012."
+    href: /blog/i-like-2012/
+    source: "2012"
+    quote: "I began 2011, then, with a tepid hope about my very-much-fledgling writing career. I kept on editing and writing, along with working on my novel."
 ---
 
-# Lorem ipsum dolor sit amet, consectetur.
+I write to give shape to strangeness, [play with language](https://www.havehashad.com/hadposts/the-papermoon), out of curiosity, to learn, [to make a living](https://ngrok.com/), and always with [joy](https://ngrok.com/blog/bmo-self-improving-coding-agent).
 
-Lorem ipsum dolor sit amet, [*The Bedtime Emptying of Our World*](/collection/), consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+I write about the [desert](https://newflashfiction.com/once-you-were-asked/), parenthood, [fairy tales](/blog/lacks-shapes-fairy-tales/), [isolated pockets](https://ngrok.com/blog/public-suffix-list) of the internet's security, [fathers and daughters](https://www.peatsmokejournal.com/summer-2023-flash/joel-hans), [distant worlds without weather](https://theoffingmag.com/fiction/the-cirrus-circus/). [Holes that stir](https://www.fusionfragment.com/issue-25/). [Moons that collide](https://fracturedlit.com/once-three-brothers-guided-two-moons-across-the-sky/). [Doors that shudder](https://www.havehashad.com/hadposts/the-flamingo). Waves that [hand back oblations](https://web.archive.org/web/20220305205935/https://notokensjournal.com/fiction/a-man-his-oblations/). [Girls that emerge from apples](https://www.fairytalereview.com/?issue=the-arsenic-issue).
 
-Ut enim ad minim veniam, quis nostrud exercitation [ngrok](https://ngrok.com/blog/author/joel-hans) ullamco laboris nisi ut aliquip ex ea commodo consequat.
+I wrote a short story collection, [The Bedtime Emptying of Our World](/collection/), which won the 2024 Moon City Short Fiction Award from Moon City Press. I am always working on another novel with [another hope](/blog/i-like-2012/).
+
+I am always writing.

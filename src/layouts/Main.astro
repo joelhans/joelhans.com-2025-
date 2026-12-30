@@ -10,10 +10,10 @@ const { title, description, frontmatter } = Astro.props;
 	<head>
     <BaseHead title={title ?? frontmatter.title} description={description ?? frontmatter.description} />
   </head>
-  <body class="bg-paper text-ink font-body">
+  <body class="text-slate-700 font-body">
 		<Header />
-    <main class="max-w-4xl mx-auto px-6 sm:px-8 pt-10 sm:pt-16 pb-24">
-      <article class="prose max-w-full prose-a:hover:text-emerald-800">
+    <main class:list={["max-w-4xl m-auto px-8 font-body text-slate-700", Astro.url.pathname==='/' ? 'pt-16 pb-24 lg:pt-24' : 'py-24 lg:py-48']}>
+      <article class="prose lg:prose-xl prose-headings:font-medium prose-a:hover:text-emerald-600 max-w-full">
         <slot />
       </article>
 		</main>
