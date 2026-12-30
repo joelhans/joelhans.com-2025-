@@ -6,8 +6,6 @@ import remarkSmartypants from 'remark-smartypants';
 
 import tailwindcss from '@tailwindcss/vite';
 
-import icon from 'astro-icon';
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://joelhans.com',
@@ -19,7 +17,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkSmartypants],
   },
-  integrations: [mdx(), sitemap(), icon()],
+  integrations: [mdx(), sitemap()],
 
   vite: {
     plugins: [tailwindcss()],

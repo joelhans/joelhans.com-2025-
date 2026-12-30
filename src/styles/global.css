@@ -7,18 +7,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Blog filters. Both homepage bios are always visible. */
-[data-show="tech"] { display: none; }
-html[data-mode="tech"] [data-show="tech"] { display: block; }
-html[data-mode="tech"] [data-show="fiction"] { display: none; }
-
-/* Nav mode groups — display:contents makes the wrapper div transparent to flex layout */
-[data-mode-show="fiction"] { display: contents; }
-[data-mode-show="tech"] { display: none; }
-html[data-mode="tech"] [data-mode-show="tech"] { display: contents; }
-html[data-mode="tech"] [data-mode-show="fiction"] { display: none; }
-
 @theme {
+  --color-ink: #27392f;
+  --color-paper: #ebf5f2;
+  --color-pine: #047857;
+  --color-muted: #52675d;
   --font-sans: 'Archivo Variable', 'Inter', 'sans-serif';
   --font-body: 'Figtree Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', monospace;
@@ -81,6 +74,7 @@ html {
 		0 16px 32px rgba(var(--gray), 33%);
 }
 body {
+	background-color: var(--color-paper);
 	margin: 0;
 	padding: 0;
 	text-align: left;

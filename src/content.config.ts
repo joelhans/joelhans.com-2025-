@@ -12,7 +12,11 @@ const blog = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
     archive: z.boolean().optional(),
-    mode: z.enum(['fiction', 'tech']).optional(),
+    restored: z.boolean().optional(),
+    // Drafts show in `astro dev` but are left out of production builds.
+    draft: z.boolean().optional(),
+    // Path under `public/` for the social preview image.
+    image: z.string().optional(),
 	}),
 });
 

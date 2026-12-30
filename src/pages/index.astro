@@ -1,56 +1,119 @@
 ---
 import Main from '../layouts/Main.astro';
-import PathMark from '../components/PathMark.astro';
-import { getCollection } from 'astro:content';
-import ReadingLink from '../components/ReadingLink.astro';
+import { Content, frontmatter } from '../content/home.md';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
-const posts = (await getCollection('blog'))
-  .filter(e => e.data.archive !== true)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const latestFictionPost = posts.find(p => (p.data.mode ?? 'fiction') === 'fiction');
-const latestTechPost = posts.find(p => p.data.mode === 'tech');
+const notes: { title: string; href: string; source?: string; quote?: string }[] = frontmatter.notes;
 ---
 
-<Main
-  title="Joel Hans"
-  description="Joel Hans writes fiction and leads developer education and marketing."
-  compact
->
-  <div class="not-prose text-[#334155]">
-    <section class="scroll-mt-8" id="fiction" aria-labelledby="fiction-heading">
-      <div class="mb-6 flex items-center gap-3 sm:gap-6">
-        <h1 id="fiction-heading" class="m-0 text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-[1.3] tracking-tight">I’m a fiction writer.</h1>
-        <PathMark mode="fiction" class="w-10 sm:w-14" />
-      </div>
-      <div>
-        <p class="mt-0 mb-5 text-xl leading-[1.7] lg:text-2xl">My debut short story collection, <span class="italic [font-variant:small-caps]">The Bedtime Emptying of Our World</span>, won the 2024 Moon City Short Fiction Award from Moon City Press.</p>
-        <p class="mt-0 mb-5 text-xl leading-[1.7] lg:text-2xl"><a class="underline decoration-[#9aafa5] underline-offset-4 hover:text-[#047857] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#047857]" href="/collection/">Read more about the collection &rarr;</a></p>
-        <p class="mt-0 mb-5 text-xl leading-[1.7] lg:text-2xl">My fiction has been published in <em>Fairy Tale Review</em>, <em>Story</em>, <em>West Branch</em>, <em>Booth: A Journal</em>, <em>Passages North</em>, <em>HAD</em>, and many others, and has been anthologized in <em>Best Small Fictions</em>. I received my MFA in fiction from the University of Arizona.</p>
-      </div>
-      <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ReadingLink href="/stories/" title="Some of my published stories from the last decade" />
-        {latestFictionPost && (
-          <ReadingLink href={`/blog/${latestFictionPost.id}/`} date={latestFictionPost.data.pubDate} title={latestFictionPost.data.title} />
-        )}
-      </div>
-    </section>
-
-    <section class="mt-20 scroll-mt-8 lg:mt-24" id="tech" aria-labelledby="tech-heading">
-      <div class="mb-6 flex items-center gap-3 sm:gap-6">
-        <h2 id="tech-heading" class="m-0 text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-[1.3] tracking-tight">I also work in tech.</h2>
-        <PathMark mode="tech" class="w-10 sm:w-14" />
-      </div>
-      <div>
-        <p class="mt-0 mb-5 text-xl leading-[1.7] lg:text-2xl">I head up developer education, content, and the written half of brand at <a class="underline decoration-[#9aafa5] underline-offset-4 hover:text-[#047857] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#047857]" href="https://ngrok.com">ngrok</a> and I love it. Before that, I consulted for companies like Aikido Security, Rewind, Testkube, Zuplo, and Netdata through my (now-defunct, one-person) agency: Commit.</p>
-        <p class="mt-0 mb-5 text-xl leading-[1.7] lg:text-2xl">My current passion project is building a <a class="underline decoration-[#9aafa5] underline-offset-4 hover:text-[#047857] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#047857]" href="https://github.com/ngrok/little-internet" target="_blank">little internet</a> on an old desk in my office so I can learn about the many brilliant invisible layers that make our lives possible.</p>
-      </div>
-      <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ReadingLink href="/blog/?mode=tech" title="Noodlings on computers and the people who use them" />
-        {latestTechPost && (
-          <ReadingLink href={`/blog/${latestTechPost.id}/`} date={latestTechPost.data.pubDate} title={latestTechPost.data.title} />
-        )}
-      </div>
-    </section>
+<Main title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <div class="intro not-prose grid grid-cols-[2fr_1fr] gap-x-[7%] gap-y-5 text-xl lg:text-2xl leading-[1.7] max-[741px]:block">
+    <h1 class="text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.3] font-medium tracking-tight max-[741px]:mb-5">{frontmatter.heading}</h1>
+    <div class="copy col-start-1 text-pretty space-y-5"><Content /></div>
+    <aside id="note" aria-live="polite" aria-label="Selected reading" aria-hidden="true">
+      <button class="absolute right-0 top-0 size-11 text-2xl cursor-pointer min-[741px]:hidden" aria-label="Close note">×</button>
+      {notes.map(({ title, href, source, quote }) => (
+        <div class="min-w-0 [grid-area:1/1]" aria-hidden="true">
+          {href === '/collection/' && <img class="w-full mb-4" src="/collection-cover.jpg" width="1000" height="1594" alt="" />}
+          {quote && <blockquote class="mb-4 whitespace-pre-line">{quote}</blockquote>}
+          <a href={href}>{title}{href.startsWith('https:') && ' ↗'}</a>
+          {source && <small class="block mt-1.5 font-sans text-[0.84rem] text-muted">{source}</small>}
+        </div>
+      ))}
+    </aside>
   </div>
 </Main>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const panel = document.querySelector<HTMLElement>('#note');
+    if (!panel) return;
+
+    const targets = Array.from(panel.querySelectorAll('a'));
+    let active: HTMLAnchorElement | undefined;
+    function close() {
+      active?.setAttribute('aria-expanded', 'false');
+      active = undefined;
+      panel!.ariaHidden = 'true';
+      targets.forEach(target => target.parentElement!.ariaHidden = 'true');
+    }
+
+    panel.querySelector('button')!.onclick = () => {
+      active?.focus({ preventScroll: true });
+      close();
+    };
+    panel.parentElement!.onkeydown = event => {
+      if (active && event.key === 'Escape') {
+        active.focus({ preventScroll: true });
+        close();
+      }
+    };
+    document.querySelectorAll<HTMLAnchorElement>('.copy a').forEach(link => {
+      const note = targets.find(target => target.href === link.href)?.parentElement;
+      if (!note) return;
+      link.setAttribute('aria-controls', panel.id);
+      link.ariaExpanded = 'false';
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const toggleOff = active === link;
+        close();
+        if (toggleOff) return;
+        active = link;
+        link.ariaExpanded = 'true';
+        panel.ariaHidden = note.ariaHidden = 'false';
+        note.scrollTop = 0;
+        link.scrollIntoView({ block: 'nearest' });
+      };
+    });
+  });
+</script>
+
+<style>
+  .intro :global(a) {
+    text-decoration: underline 1px #9aafa5;
+    text-underline-offset: 4px;
+  }
+  .intro :global(a:hover), .intro aside a {
+    color: var(--color-pine);
+    text-decoration-color: currentColor;
+  }
+  .copy :global(a) { padding-block: .25em; }
+  .copy :global(a[href='/collection/']) { font-style: italic; font-variant: small-caps; }
+  .copy :global(a[aria-expanded=true]) {
+    background: linear-gradient(transparent 15%, #c9e6dc 15% 90%, transparent 90%);
+    color: #075f47;
+  }
+  aside {
+    display: grid;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    margin-top: .55rem;
+    font: normal 1rem/1.5 var(--font-body);
+    border-top: 1px solid #9aafa5;
+    padding-top: 1rem;
+  }
+  /* Overlap notes so the tallest one reserves space before a reader chooses. */
+  [aria-hidden=true] { visibility: hidden; }
+  @media (width < 741px) {
+    .intro { --note-height: min(19rem, 45dvh); }
+    /* Keep the tapped phrase above the note, even at the end of the page. */
+    :global(.copy:has([aria-expanded=true])) { padding-bottom: var(--note-height); }
+    .copy :global(a) { scroll-margin-bottom: calc(var(--note-height) + 1rem); }
+    aside {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 10;
+      height: var(--note-height);
+      padding: 1.25rem 2.7rem calc(1.25rem + env(safe-area-inset-bottom)) 1.5rem;
+      background: var(--color-paper);
+      box-shadow: 0 -8px 32px #173d3112;
+    }
+    aside div[aria-hidden=true] { display: none; }
+    aside div { overflow: auto; overscroll-behavior: contain; }
+    aside div:has(img) { display: flex; flex-direction: column; }
+    aside div > * { flex-shrink: 0; }
+    aside img { order: 1; margin: 1rem 0 0; }
+  }
+</style>
