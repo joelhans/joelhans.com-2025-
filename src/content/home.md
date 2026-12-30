@@ -1,6 +1,10 @@
 ---
 heading: I am a writer.
 notes:
+  - title: "A little internet"
+    href: https://github.com/ngrok/little-internet
+    source: "GitHub · ngrok"
+    quote: "The point is to examine the intricate connections between these systems and how, despite their separate concerns, they work in near-instantaneous concert."
   - title: "ngrok"
     href: https://ngrok.com/
     quote: "Today, I lead content at ngrok, a company deeply dedicated to making the dark plumbing of the internet more accessible, with a team of talented creators."
@@ -65,7 +69,7 @@ notes:
     quote: "I began 2011, then, with a tepid hope about my very-much-fledgling writing career. I kept on editing and writing, along with working on my novel."
 ---
 
-I write to give shape to strangeness, [play with language](https://www.havehashad.com/hadposts/the-papermoon), out of curiosity, to learn, [to make a living](https://ngrok.com/), and always with [joy](https://ngrok.com/blog/bmo-self-improving-coding-agent).
+I write to give shape to strangeness, [play with language](https://www.havehashad.com/hadposts/the-papermoon), out of curiosity, [to learn](https://github.com/ngrok/little-internet), [to make a living](https://ngrok.com/), and always with [joy](https://ngrok.com/blog/bmo-self-improving-coding-agent).
 
 I write about the [desert](https://newflashfiction.com/once-you-were-asked/), parenthood, [fairy tales](/blog/lacks-shapes-fairy-tales/), [isolated pockets](https://ngrok.com/blog/public-suffix-list) of the internet's security, [fathers and daughters](https://www.peatsmokejournal.com/summer-2023-flash/joel-hans), [distant worlds without weather](https://theoffingmag.com/fiction/the-cirrus-circus/). [Holes that stir](https://www.fusionfragment.com/issue-25/). [Moons that collide](https://fracturedlit.com/once-three-brothers-guided-two-moons-across-the-sky/). [Doors that shudder](https://www.havehashad.com/hadposts/the-flamingo). Waves that [hand back oblations](https://web.archive.org/web/20220305205935/https://notokensjournal.com/fiction/a-man-his-oblations/). [Girls that emerge from apples](https://www.fairytalereview.com/?issue=the-arsenic-issue).
 
