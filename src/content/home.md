@@ -5,8 +5,8 @@ notes:
     href: https://github.com/ngrok/little-internet
     source: "GitHub · ngrok"
     quote: "The point is to examine the intricate connections between these systems and how, despite their separate concerns, they work in near-instantaneous concert."
-  - title: "ngrok"
-    href: https://ngrok.com/
+  - title: "I am just a writer"
+    href: /blog/i-am-just-a-writer/
     quote: "My own writerly idiosyncrasies have become the collective voice that reaches millions of software developers."
   - title: "The Cirrus Circus"
     href: https://theoffingmag.com/fiction/the-cirrus-circus/
@@ -81,7 +81,7 @@ I write about the [desert](https://newflashfiction.com/once-you-were-asked/), pa
 
 I wrote a short story collection, [The Bedtime Emptying of Our World](/collection/), which won the 2024 Moon City Short Fiction Award from Moon City Press. Before that, I received my MFA in fiction from the University of Arizona. I am always working on another novel with [another hope](/blog/i-like-2012/).
 
-I write [to make a living](https://ngrok.com/). I've spent 10 years writing about software, sometimes through a one-person technical copywriting business, and, today, as the head of developer marketing and content at ngrok.
+I write [to make a living](/blog/i-am-just-a-writer/). I've spent 10 years writing about software, sometimes through a one-person technical copywriting business, and, today, as the head of developer marketing and content at ngrok.
 
 I write around being a father of two and a desperate love of [mountain bikes](/blog/hand-clarity/).
 
