@@ -15,6 +15,8 @@ const blog = defineCollection({
     restored: z.boolean().optional(),
     // Drafts show in `astro dev` but are left out of production builds.
     draft: z.boolean().optional(),
+    // Path under `public/` for the social preview image.
+    image: z.string().optional(),
 	}),
 });
 
