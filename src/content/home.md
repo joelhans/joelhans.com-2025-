@@ -71,7 +71,7 @@ notes:
     href: /blog/hand-clarity/
     source: "2019"
     quote: |-
-      Last week, I fractured the 5th metacarpal bone in my left hand, a common break that's colloquially known as a boxer's fracture.
+      Last week, I fractured the 5th metacarpal bone in my left hand, a common break that’s colloquially known as a boxer’s fracture.
       In simpler words: I broke my hand while mountain biking.
 ---
 

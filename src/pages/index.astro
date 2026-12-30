@@ -63,6 +63,7 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
         link.ariaExpanded = 'true';
         panel.ariaHidden = note.ariaHidden = 'false';
         note.scrollTop = 0;
+        link.scrollIntoView({ block: 'nearest' });
       };
     });
   });
@@ -96,11 +97,15 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
   /* Overlap notes so the tallest one reserves space before a reader chooses. */
   [aria-hidden=true] { visibility: hidden; }
   @media (width < 741px) {
+    .intro { --note-height: min(19rem, 45dvh); }
+    /* Keep the tapped phrase above the note, even at the end of the page. */
+    :global(.copy:has([aria-expanded=true])) { padding-bottom: var(--note-height); }
+    .copy :global(a) { scroll-margin-bottom: calc(var(--note-height) + 1rem); }
     aside {
       position: fixed;
       inset: auto 0 0;
       z-index: 10;
-      height: min(19rem, 45dvh);
+      height: var(--note-height);
       padding: 1.25rem 2.7rem calc(1.25rem + env(safe-area-inset-bottom)) 1.5rem;
       background: var(--color-paper);
       box-shadow: 0 -8px 32px #173d3112;
