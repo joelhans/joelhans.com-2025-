@@ -12,7 +12,7 @@ const { title, description, frontmatter } = Astro.props;
   </head>
   <body class="text-slate-700 font-body">
 		<Header />
-    <main class:list={["max-w-4xl m-auto px-8 font-body text-slate-700", Astro.url.pathname==='/' ? 'pt-16 pb-24 lg:pt-24' : 'py-24 lg:py-48']}>
+    <main class:list={["max-w-5xl m-auto px-8 font-body text-slate-700", Astro.url.pathname==='/' ? 'pt-16 pb-24 lg:pt-24' : 'py-24 lg:py-48']}>
       <article class="prose lg:prose-xl prose-headings:font-medium prose-a:hover:text-emerald-600 max-w-full">
         <slot />
       </article>
