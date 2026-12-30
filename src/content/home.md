@@ -35,6 +35,7 @@ notes:
   - title: "Mouth, Wormhole, Window"
     href: https://www.fusionfragment.com/issue-25/
     source: "Fusion Fragment · Issue 25 · 2025"
+    quote: "He feared they would find the hole that stirred at the back of the woods, fall in accidentally, or worse—dare each other to jump. Wanting to. He feared the hesitation he would feel over whether to go after them."
   - title: "Once, Three Brothers Guided Two Moons Across the Sky"
     href: https://fracturedlit.com/once-three-brothers-guided-two-moons-across-the-sky/
     source: "Fractured Lit · 2023"
@@ -50,6 +51,10 @@ notes:
   - title: "Propp’s Thirty-One Functions for a Girl Living Inside an Apple"
     href: https://www.fairytalereview.com/?issue=the-arsenic-issue
     source: "Fairy Tale Review · The Arsenic Issue"
+    quote: |-
+      Don’t go, the servant said.
+      Around her apple, his fingertips were wingspans of shadow.
+      What he meant to say was: Don’t die.
   - title: "The Bedtime Emptying of Our World"
     href: /collection/
     source: "Moon City Press · 2026"

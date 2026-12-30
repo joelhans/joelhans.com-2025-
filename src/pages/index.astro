@@ -15,7 +15,7 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
       {notes.map(({ title, href, source, quote }) => (
         <div class="min-w-0 [grid-area:1/1]" aria-hidden="true">
           {href === '/collection/' && <img class="w-full mb-4" src="/collection-cover.jpg" width="1000" height="1594" alt="" />}
-          {quote && <blockquote class="mb-4">{quote}</blockquote>}
+          {quote && <blockquote class="mb-4 whitespace-pre-line">{quote}</blockquote>}
           <a href={href}>{title}{href.startsWith('https:') && ' ↗'}</a>
           {source && <small class="block mt-1.5 font-sans text-[0.84rem] text-muted">{source}</small>}
         </div>
