@@ -1,15 +1,17 @@
 ---
 interface Props {
 	date: Date;
+	hideYear?: boolean;
 }
 
-const { date } = Astro.props;
+const { date, hideYear } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
 	{
 		date.toLocaleDateString('en-us', {
-			year: 'numeric',
+			timeZone: 'UTC',
+			year: hideYear ? undefined : 'numeric',
 			month: 'short',
 			day: 'numeric',
 		})

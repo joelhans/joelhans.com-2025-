@@ -12,6 +12,7 @@ const blog = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
     archive: z.boolean().optional(),
+    restored: z.boolean().optional(),
     // Drafts show in `astro dev` but are left out of production builds.
     draft: z.boolean().optional(),
 	}),
