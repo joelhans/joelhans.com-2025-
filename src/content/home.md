@@ -7,7 +7,7 @@ notes:
     quote: "The point is to examine the intricate connections between these systems and how, despite their separate concerns, they work in near-instantaneous concert."
   - title: "ngrok"
     href: https://ngrok.com/
-    quote: "Today, I lead content at ngrok, a company deeply dedicated to making the dark plumbing of the internet more accessible, with a team of talented creators."
+    quote: "My own writerly idiosyncrasies have become the collective voice that reaches millions of software developers."
   - title: "The Cirrus Circus"
     href: https://theoffingmag.com/fiction/the-cirrus-circus/
     source: "The Offing · 2024"
@@ -67,6 +67,12 @@ notes:
     href: /blog/i-like-2012/
     source: "2012"
     quote: "I began 2011, then, with a tepid hope about my very-much-fledgling writing career. I kept on editing and writing, along with working on my novel."
+  - title: "Remembering clarity by breaking my hand"
+    href: /blog/hand-clarity/
+    source: "2019"
+    quote: |-
+      Last week, I fractured the 5th metacarpal bone in my left hand, a common break that's colloquially known as a boxer's fracture.
+      In simpler words: I broke my hand while mountain biking.
 ---
 
 I write to give shape to strangeness, [play with language](https://www.havehashad.com/hadposts/the-papermoon), out of curiosity, [to learn](https://github.com/ngrok/little-internet), and always with [joy](https://ngrok.com/blog/bmo-self-improving-coding-agent).
@@ -77,6 +83,6 @@ I wrote a short story collection, [The Bedtime Emptying of Our World](/collectio
 
 I write [to make a living](https://ngrok.com/). I've spent 10 years writing about software, sometimes through a one-person technical copywriting business, and, today, as the head of developer marketing and content at ngrok.
 
-I write around being a father of two and a desperate love of mountain bikes.
+I write around being a father of two and a desperate love of [mountain bikes](/blog/hand-clarity/).
 
 I am always writing.
