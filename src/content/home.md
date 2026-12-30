@@ -73,6 +73,8 @@ I write to give shape to strangeness, [play with language](https://www.havehasha
 
 I write about the [desert](https://newflashfiction.com/once-you-were-asked/), parenthood, [fairy tales](/blog/lacks-shapes-fairy-tales/), [isolated pockets](https://ngrok.com/blog/public-suffix-list) of the internet's security, [fathers and daughters](https://www.peatsmokejournal.com/summer-2023-flash/joel-hans), [distant worlds without weather](https://theoffingmag.com/fiction/the-cirrus-circus/). [Holes that stir](https://www.fusionfragment.com/issue-25/). [Moons that collide](https://fracturedlit.com/once-three-brothers-guided-two-moons-across-the-sky/). [Doors that shudder](https://www.havehashad.com/hadposts/the-flamingo). Waves that [hand back oblations](https://web.archive.org/web/20220305205935/https://notokensjournal.com/fiction/a-man-his-oblations/). [Girls that emerge from apples](https://www.fairytalereview.com/?issue=the-arsenic-issue).
 
-I wrote a short story collection, [The Bedtime Emptying of Our World](/collection/), which won the 2024 Moon City Short Fiction Award from Moon City Press. I am always working on another novel with [another hope](/blog/i-like-2012/).
+I wrote a short story collection, [The Bedtime Emptying of Our World](/collection/), which won the 2024 Moon City Short Fiction Award from Moon City Press. Before that, I received my MFA in fiction from the University of Arizona. I am always working on another novel with [another hope](/blog/i-like-2012/).
+
+I write to make a living. I've spent 10 years writing about software, sometimes as a one-person technical copywriting business, and, today, as the head of developer marketing and content at ngrok.
 
 I am always writing.
