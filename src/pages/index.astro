@@ -11,7 +11,7 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
     <h1 class="text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.3] font-medium tracking-tight max-[741px]:mb-5">{frontmatter.heading}</h1>
     <div class="copy col-start-1 text-pretty space-y-5"><Content /></div>
     <aside id="note" aria-live="polite" aria-label="Selected reading" aria-hidden="true">
-      <button class="absolute right-0 top-0 size-11 text-2xl cursor-pointer min-[741px]:hidden" aria-label="Close note">×</button>
+      <button class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-[#e2eee9] text-xl/none text-muted cursor-pointer active:bg-[#d3e4dd] min-[741px]:hidden" aria-label="Close note">×</button>
       {notes.map(({ title, href, source, quote }) => (
         <div class="min-w-0 [grid-area:1/1]" aria-hidden="true">
           {href === '/collection/' && <img class="w-full mb-4" src="/collection-cover.jpg" width="1000" height="1594" alt="" />}
@@ -29,25 +29,64 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
     const panel = document.querySelector<HTMLElement>('#note');
     if (!panel) return;
 
+    const intro = panel.parentElement!;
+    const phone = matchMedia('(width < 741px)');
     const targets = Array.from(panel.querySelectorAll('a'));
     let active: HTMLAnchorElement | undefined;
+    let activeNote: HTMLElement | undefined;
     function close() {
       active?.setAttribute('aria-expanded', 'false');
-      active = undefined;
+      active = activeNote = undefined;
       panel!.ariaHidden = 'true';
+      panel!.style.transform = '';
       targets.forEach(target => target.parentElement!.ariaHidden = 'true');
     }
-
-    panel.querySelector('button')!.onclick = () => {
+    function dismiss() {
       active?.focus({ preventScroll: true });
       close();
+    }
+
+    panel.querySelector('button')!.onclick = dismiss;
+    intro.onkeydown = event => {
+      if (active && event.key === 'Escape') dismiss();
     };
-    panel.parentElement!.onkeydown = event => {
-      if (active && event.key === 'Escape') {
-        active.focus({ preventScroll: true });
-        close();
+
+    // On phones the note is a sheet over the text, so a tap anywhere else puts it away.
+    const listeners = new AbortController();
+    document.addEventListener('astro:before-swap', () => listeners.abort(), { once: true });
+    document.addEventListener('click', event => {
+      const target = event.target as Element;
+      if (active && phone.matches && !panel.contains(target) && !target.closest('.copy a')) close();
+    }, { signal: listeners.signal });
+
+    // Pull the sheet down to dismiss it, unless the note is scrolled and the reader is scrolling back up.
+    let startY: number | undefined;
+    let dragY = 0;
+    panel.addEventListener('touchstart', event => {
+      dragY = 0;
+      startY = phone.matches && !activeNote?.scrollTop ? event.touches[0].clientY : undefined;
+    });
+    panel.addEventListener('touchmove', event => {
+      if (startY === undefined) return;
+      const delta = event.touches[0].clientY - startY;
+      if (delta < 0 && !dragY) {
+        startY = undefined;
+        return;
       }
+      event.preventDefault();
+      dragY = Math.max(0, delta);
+      panel.style.transition = 'none';
+      panel.style.transform = `translateY(${dragY}px)`;
+    }, { passive: false });
+    const release = () => {
+      if (startY === undefined) return;
+      startY = undefined;
+      panel.style.transition = '';
+      if (dragY > Math.min(72, panel.offsetHeight / 3)) close();
+      else panel.style.transform = '';
     };
+    panel.addEventListener('touchend', release);
+    panel.addEventListener('touchcancel', release);
     document.querySelectorAll<HTMLAnchorElement>('.copy a').forEach(link => {
       const note = targets.find(target => target.href === link.href)?.parentElement;
       if (!note) return;
@@ -60,10 +99,15 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
         close();
         if (toggleOff) return;
         active = link;
+        activeNote = note;
+        targets.forEach(target => delete target.parentElement!.dataset.last);
+        note.dataset.last = '';
         link.ariaExpanded = 'true';
         panel.ariaHidden = note.ariaHidden = 'false';
         note.scrollTop = 0;
-        link.scrollIntoView({ block: 'nearest' });
+        intro.style.setProperty('--note-height', `${panel.offsetHeight}px`);
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        link.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
       };
     });
   });
@@ -79,6 +123,7 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
     text-decoration-color: currentColor;
   }
   .copy :global(a) { padding-block: .25em; }
+  .copy :global(a:focus-visible) { outline: 2px solid var(--color-pine); outline-offset: 2px; border-radius: 3px; }
   .copy :global(a[href='/collection/']) { font-style: italic; font-variant: small-caps; }
   .copy :global(a[aria-expanded=true]) {
     background: linear-gradient(transparent 15%, #c9e6dc 15% 90%, transparent 90%);
@@ -97,23 +142,83 @@ const notes: { title: string; href: string; source?: string; quote?: string }[] 
   /* Overlap notes so the tallest one reserves space before a reader chooses. */
   [aria-hidden=true] { visibility: hidden; }
   @media (width < 741px) {
-    .intro { --note-height: min(19rem, 45dvh); }
-    /* Keep the tapped phrase above the note, even at the end of the page. */
-    :global(.copy:has([aria-expanded=true])) { padding-bottom: var(--note-height); }
-    .copy :global(a) { scroll-margin-bottom: calc(var(--note-height) + 1rem); }
+    .intro {
+      --note-gap: .625rem;
+      --note-bottom: calc(var(--note-gap) + env(safe-area-inset-bottom));
+      --note-ease: cubic-bezier(.32, .72, 0, 1);
+    }
+    /* Keep the tapped phrase above the sheet, even at the end of the page. */
+    :global(.copy:has([aria-expanded=true])) { padding-bottom: calc(var(--note-height) + var(--note-bottom)); }
+    .copy :global(a) {
+      scroll-margin-bottom: calc(var(--note-height) + var(--note-bottom) + 1.25rem);
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy :global(a:active) { background-color: #dcebe5; }
     aside {
+      display: flex;
+      flex-direction: column;
       position: fixed;
-      inset: auto 0 0;
+      inset: auto var(--note-gap) var(--note-bottom);
       z-index: 10;
-      height: var(--note-height);
-      padding: 1.25rem 2.7rem calc(1.25rem + env(safe-area-inset-bottom)) 1.5rem;
-      background: var(--color-paper);
-      box-shadow: 0 -8px 32px #173d3112;
+      max-height: min(26rem, 60dvh);
+      margin: 0;
+      padding: 1.625rem 3.5rem 1.375rem 1.375rem;
+      border: 1px solid #d5e5de;
+      border-radius: 1.5rem;
+      background: #f7fbf9;
+      box-shadow: 0 1px 2px #173d310f, 0 18px 48px -12px #173d3140;
+      transition: transform .5s var(--note-ease);
+    }
+    aside[aria-hidden=true] {
+      transform: translateY(calc(100% + var(--note-bottom) + 2rem));
+      transition: transform .4s var(--note-ease), visibility 0s .4s;
+    }
+    /* A handle says the sheet can be pulled away. */
+    aside::before {
+      content: '';
+      position: absolute;
+      top: .5rem;
+      left: 50%;
+      width: 2.25rem;
+      height: 4px;
+      margin-left: -1.125rem;
+      border-radius: 2px;
+      background: #c9dbd3;
     }
     aside div[aria-hidden=true] { display: none; }
-    aside div { overflow: auto; overscroll-behavior: contain; }
-    aside div:has(img) { display: flex; flex-direction: column; }
+    /* Keep the last note in the sheet while it slides away. */
+    aside[aria-hidden=true] div[data-last] { display: flex; visibility: inherit; }
+    aside div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      animation: note-in .35s ease-out both;
+    }
+    aside blockquote { font-size: 1.0625rem; line-height: 1.6; color: var(--color-ink); }
+    aside a { font-weight: 500; }
     aside div > * { flex-shrink: 0; }
-    aside img { order: 1; margin: 1rem 0 0; }
+    /* The book's note sets its cover beside the title, like a card on a shelf. */
+    aside div:has(img)[aria-hidden=false], aside[aria-hidden=true] div:has(img)[data-last] {
+      display: grid;
+      grid-template: 'quote quote' 'cover title' 'cover source' / 3.5rem 1fr;
+      column-gap: 1rem;
+    }
+    aside blockquote { grid-area: quote; }
+    aside div:has(img) a { grid-area: title; align-self: end; }
+    aside small { grid-area: source; }
+    aside img { grid-area: cover; margin: 0; border-radius: 3px; box-shadow: 0 3px 10px #173d312e; }
+    @media (prefers-reduced-motion: reduce) {
+      aside, aside[aria-hidden=true] { transition: visibility 0s; transform: none; }
+      aside div { animation: none; }
+    }
+  }
+  @keyframes note-in {
+    from { opacity: 0; transform: translateY(6px); }
   }
 </style>
